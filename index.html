@@ -201,7 +201,7 @@
     <div class="stepTitle">Check finished</div>
     <div class="words" id="sumWords"></div>
     <div class="row"><button class="big" id="retakeBtn" style="display:none"></button></div>
-    <div class="row"><button class="primary big" id="build">Build the calculator</button></div>
+    <div class="row"><button class="primary big" id="build">Clone the calculator</button></div>
     <div class="row"><button id="sumBack">Back to checking</button></div>
   </div>
 
@@ -212,6 +212,16 @@
     <button id="stExtra">I have an extra one around here</button>
     <button id="stNo">Neither, they are just wrong. Keep going.</button>
   </div></div>
+
+  <div class="screen" id="s-ready">
+    <div style="flex:1;display:flex;flex-direction:column;min-height:100dvh;margin:-20px -16px -80px;padding:56px 28px 40px;box-sizing:border-box">
+      <h1 style="font-size:30px;line-height:36px;letter-spacing:-.4px">Your clone is ready</h1>
+      <p class="sub" style="margin:10px 0 24px;font-size:15px;line-height:22px">It looks and works like your real Calculator. Here is how to open the secret menu.</p>
+      <div class="words"><div class="stp"><div class="n">1</div><div><b>Open the calculator</b><span class="d">Tap the button below.</span></div></div><div class="stp"><div class="n">2</div><div><b>Swipe down with two fingers</b><span class="d">Put two fingers on the calculator and swipe down. The secret menu opens.</span></div></div><div class="stp"><div class="n">3</div><div><b>Tap Back to calculator</b><span class="d">The button at the top of the menu takes you back.</span></div></div></div>
+      <div style="flex:1"></div>
+      <button class="primary big" id="readyGo" style="width:100%;height:56px;border-radius:16px;font-size:18px">Open the calculator</button>
+    </div>
+  </div>
 
   <div class="screen" id="s-res">
   <div class="row"><button id="resBack">Back</button></div>
@@ -606,7 +616,7 @@ function goSum() {
   const al = expected(), bad = al.filter(i => !files[i] || W.marks[i] === 'x'), good = al.length - bad.length;
   $('#sumWords').innerHTML = `${good} of ${al.length} look right.` + (bad.length ? `<br><span style="color:#f0c24a">To redo: ${bad.map(i => SLOTS[i].title).join('; ')}</span>` : '');
   const rb = $('#retakeBtn'); rb.style.display = bad.length ? 'inline-block' : 'none'; rb.textContent = `Retake the ${bad.length} that need it`; rb.onclick = () => { W.list = bad.slice(); W.skipped = {}; W.retake = true; W.uploaded = []; W.marks = {}; bad.forEach(i => files[i] = null); goCap(0); };
-  $('#build').textContent = bad.length ? 'Build anyway' : 'Build the calculator'; $('#build').disabled = !files[0];
+  $('#build').textContent = bad.length ? 'Clone anyway' : 'Clone the calculator'; $('#build').disabled = !files[0];
 }
 $('#sumBack').onclick = () => goVer(Math.max(0, verList().length - 1));
 $('#build').addEventListener('click', () => { hideMenu(); $('#resBack').style.display = 'none'; show('s-res'); });
@@ -2366,11 +2376,11 @@ async function build() {
   }
   // ---- History sheet + calculator-type menu ----
   let icons = null;
-  try { icons = await buildIcons(files, W, H, log); } catch (e) { log('Clock highlight and type menu: ' + e.message + ' They are left out of this build.'); icons = null; }
+  try { icons = await buildIcons(files, W, H, log); } catch (e) { log('Clock highlight and type menu: ' + e.message + ' They are left out of this clone.'); icons = null; }
   let hist = null;
   if (files[IDX('hist1')]) {
     try { hist = await buildHistory(files, W, H, log, icons && icons.press); }
-    catch (e) { log('History screenshots: ' + e.message + ' The history sheet is left out of this build.'); hist = null; }
+    catch (e) { log('History screenshots: ' + e.message + ' The history sheet is left out of this clone.'); hist = null; }
   }
   // ---- base image ----
   const bc = document.createElement('canvas'); bc.width = W; bc.height = H; const bx = bc.getContext('2d'); bx.drawImage(rest.canvas, 0, 0);
@@ -2387,7 +2397,7 @@ async function build() {
   $('#result').style.display = 'block';
   const pv = $('#pv'); pv.srcdoc = html;
   await new Promise(r => { pv.onload = r; }); for (let t = 0; t < 100 && !pv.contentWindow.__ready; t++) await new Promise(r => setTimeout(r, 50));
-  log(`Built in ${((performance.now() - t0) / 1000).toFixed(1)} s. Checking the reconstruction...`);
+  log(`Cloned in ${((performance.now() - t0) / 1000).toFixed(1)} s. Checking the reconstruction...`);
   diagnose(pv, good, W, bandH, sm);
   window.__lastBuild = { assets, good: good.map(g => ({ i: g.i, text: g.S.text, s: g.s })) };
 }
@@ -2609,9 +2619,11 @@ async function afterBuild() {
   calcHtml = window.__lastHtml; dirty = false;
   const saved = await saveBuild(calcHtml);
   window.__savedMeta = { log: logBuf.join('\n'), diag: $('#diag').innerHTML };
-  if (!saved) alert('The calculator was built but this browser would not save it, so it will be gone when you close the page.');
-  showCalc(calcHtml);
+  if (!saved) alert('The calculator was cloned but this browser would not save it, so it will be gone when you close the page.');
+  let seen = false; try { seen = !!localStorage.getItem('calcready'); } catch (e) {}
+  if (seen) showCalc(calcHtml); else show('s-ready');
 }
+$('#readyGo').onclick = () => { try { localStorage.setItem('calcready', '1'); } catch (e) {} showCalc(calcHtml); };
 $('#resBack').onclick = () => { if (calcHtml) showCalc(calcHtml); else show('s-sum'); };
 
 
@@ -2948,7 +2960,7 @@ function secretModesPanel() {
     if (TRICK.mode === 'secret') h += wormsDiagram();
     if (TRICK.mode === 'nerd') h += `<div class="sub" style="color:#b0b4a8;margin-top:8px">Build a formula from the answer and the numbers in the equation. Its result is shown instead of the real answer.</div><div id="nbWrap"></div>`;
   }
-  h += `<div class="msec" style="margin-top:20px">Build</div><button class="wide" id="mDetails">Build details</button><button class="wide" id="mSize">Show size readout</button><button class="wide" id="mSave">Save a copy of the calculator (index.html)</button>`;
+  h += `<div class="msec" style="margin-top:20px">Clone</div><button class="wide" id="mDetails">Clone details</button><button class="wide" id="mSize">Show size readout</button><button class="wide" id="mSave">Save a copy of the calculator (index.html)</button>`;
   return h;
 }
 function luckyPage() {
@@ -3102,7 +3114,7 @@ function renderMenu(view, arg) {
 
     done('mReset', async () => { if (!confirm('Erase the calculator and all screenshots from this device?')) return; try { await kvClear(); localStorage.removeItem('calcbuilder'); } catch (e) {} location.reload(); });
   } else if (view === 'list') {
-    m.innerHTML = `<div class="row sp"><button id="mBack">Back</button>${dirty ? '<button class="primary" id="mRebuild">Rebuild calculator</button>' : ''}</div><h2 style="margin-top:6px">Screenshots</h2>` +
+    m.innerHTML = `<div class="row sp"><button id="mBack">Back</button>${dirty ? '<button class="primary" id="mRebuild">Clone again</button>' : ''}</div><h2 style="margin-top:6px">Screenshots</h2>` +
       SLOTS.map((s, i) => !inPlan(i) ? '' : `<div class="mrow" data-i="${i}"><span class="n">${i + 1}</span>${files[i] ? `<img src="${turl(i)}">` : '<span style="width:25px"></span>'}<span>${esc(s.title)}${s.text && s.type === 'num' ? `<br><span style="color:#b0b4a8;font-size:12px">shows ${esc(s.text)}</span>` : ''}</span><span class="st ${files[i] ? '' : 'miss'}">${files[i] ? 'tap to review' : 'missing'}</span></div>`).join('');
     done('mBack', () => renderMenu('home')); done('mRebuild', () => { hideMenu(); leaveCalc(); show('s-res'); $('#resBack').style.display = 'none'; runBuild(); });
     m.querySelectorAll('.mrow').forEach(r => r.onclick = () => renderMenu('detail', +r.dataset.i));
@@ -3114,7 +3126,7 @@ function renderMenu(view, arg) {
       ${s.small !== undefined ? `<div class="msec">Small grey line above it (empty if none)</div><input class="field" id="mSmall" value="${esc(s.small)}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;box-sizing:border-box">` : ''}
       ${s.type === 'max' ? `<div class="msec">Digits it accepted (empty if unknown)</div><input class="field" id="mLim" inputmode="numeric" value="${esc(s.limit)}" style="width:100px">` : ''}
       <div class="row"><label class="btn big">${files[i] ? 'Replace screenshot' : 'Add screenshot'}<input type="file" id="mFile" accept="image/*"></label></div>
-      <div class="sub" style="color:#b0b4a8">Changes apply when you tap Rebuild calculator.</div>`;
+      <div class="sub" style="color:#b0b4a8">Changes apply when you tap Clone again.</div>`;
     if (files[i]) drawThumb(files[i], s, $('#mCv'));
     done('mBack', () => renderMenu('list'));
     const t = $('#mText'); if (t) t.oninput = e => { SLOTS[i].text = e.target.value.trim(); dirty = true; };
@@ -3143,7 +3155,7 @@ function renderMenu(view, arg) {
     done('ccCopy', async () => { const b = $('#ccCopy'); try { await navigator.clipboard.writeText(link); b.textContent = 'Copied'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#ccLink')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Press and hold the link to copy it'; } });
   } else if (view === 'details') {
     const md = window.__savedMeta || {};
-    m.innerHTML = `<div class="row sp"><button id="mBack">Back</button></div><h2 style="margin-top:6px">Build details</h2><div class="sub" style="color:#b0b4a8">${esc(devInfo())}</div><pre>${esc(md.log || '')}</pre><table>${md.diag || ''}</table>`;
+    m.innerHTML = `<div class="row sp"><button id="mBack">Back</button></div><h2 style="margin-top:6px">Clone details</h2><div class="sub" style="color:#b0b4a8">${esc(devInfo())}</div><pre>${esc(md.log || '')}</pre><table>${md.diag || ''}</table>`;
     done('mBack', () => renderMenu('lucky'));
   }
 }
@@ -3175,7 +3187,7 @@ $('#introCount').textContent = 'You will take ' + shotList().length + ' screensh
   var on = LS('dopEditOn') === '1';
   var E = {}; try { E = JSON.parse(LS('dopEdits') || '{}') || {}; } catch (e) { E = {}; }
   var save = function () { LSset('dopEdits', JSON.stringify(E)); };
-  var MSGS = ['The calculator was built but this browser would not save it, so it will be gone when you close the page.', 'That file could not be opened as a picture.', 'Erase the calculator and all screenshots from this device?'];
+  var MSGS = ['The calculator was cloned but this browser would not save it, so it will be gone when you close the page.', 'That file could not be opened as a picture.', 'Erase the calculator and all screenshots from this device?'];
   var EX = 'iframe,script,style,#editUI,canvas,textarea,input,select,.demo,#log,#diag,#deskUrl,#dlinfo,#mEdit,pre';
   var ex = function (el) { return !el || !!(el.closest && el.closest(EX)); };
   var SC = /([Ss]creenshot) (\d+) of (\d+)/;
