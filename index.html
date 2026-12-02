@@ -76,9 +76,9 @@
   body.calcmode{background:#000;position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
   #calcWrap{display:none;position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;background:#000;z-index:5;touch-action:none;overscroll-behavior:none} body.calcmode #calcWrap{display:block}
   #calcFrame{width:100%;height:100%;border:0;background:#000;display:block;touch-action:none}
-  #menu{display:none;position:fixed;inset:0;background:#202420;z-index:20;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 16px) 16px 60px} #menu.on{display:block}
+  #menu{display:none;position:fixed;inset:0;background:#000;z-index:20;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 16px) 16px 60px} #menu.on{display:block}
   #menu .inner{max-width:520px;margin:0 auto}
-  #menu .mtop{position:sticky;top:calc(-1 * (env(safe-area-inset-top) + 16px));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#202420;margin:calc(-1 * (env(safe-area-inset-top) + 16px)) -16px 8px;padding:calc(env(safe-area-inset-top) + 12px) 16px 10px}
+  #menu .mtop{position:sticky;top:calc(-1 * (env(safe-area-inset-top) + 16px));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#000;margin:calc(-1 * (env(safe-area-inset-top) + 16px)) -16px 8px;padding:calc(env(safe-area-inset-top) + 12px) 16px 10px}
   #menu .mtop h1{margin:0}
   .msec{margin:22px 0 6px;color:#c9ccc2;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
   .mrow{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid #2b2f29;cursor:pointer}
@@ -3070,21 +3070,6 @@ function renderMenu(view, arg) {
       ${buffGuide()}
       </details><details class="sec" data-sec="presets"${M_OPEN.presets ? ' open' : ''}><summary>Presets</summary>${presetsBody()}
       </details><details class="sec" data-sec="dots"${M_OPEN.dots ? ' open' : ''}><summary>Dot visibility</summary>${dotPickerBody()}
-      </details><details class="sec" data-sec="exit"${M_OPEN.exit ? ' open' : ''}><summary>Open real Calculator</summary>
-      <div class="sub" style="color:#b0b4a8;margin-top:8px">Hold the . key for about a second, then let go. Doppulator runs the Shortcut with the name below. Make that Shortcut in the Shortcuts app with one step: Open App, then choose Calculator. The name must match exactly.</div>
-      <div class="row"><button class="${TRICK.exitOn ? '' : 'primary'}" data-xk="exitOn" data-xv="">Off</button><button class="${TRICK.exitOn ? 'primary' : ''}" data-xk="exitOn" data-xv="1">On</button></div>
-      <div class="sub" style="color:#b0b4a8;margin-top:10px">Shortcut name</div><input class="field" id="exitName" placeholder="Open Calc" autocomplete="off" autocapitalize="off" value="${esc(TRICK.exitName || '')}" style="width:100%;box-sizing:border-box">
-      </details><details class="sec" data-sec="cover"${M_OPEN.cover ? ' open' : ''}><summary>Screen when minimized (test)</summary>
-      <div class="sub" style="color:#b0b4a8;margin-top:8px">Test. When you leave the app, the screen switches to a plain color with your decoy icon, to see whether the app switcher card shows that and not the calculator. Turn it On, leave the app, then open the app switcher and look. Meant for the decoy icons, not the cloned Calculator icon.</div>
-      <div class="row"><button class="${TRICK.cover ? '' : 'primary'}" data-xk="cover" data-xv="">Off</button><button class="${TRICK.cover ? 'primary' : ''}" data-xk="cover" data-xv="1">On</button></div>
-      <div class="sub" style="color:#b0b4a8;margin-top:12px">Back tap detection. The phone's motion sensor listens for two quick taps on the back and shows the decoy screen at once, before the Back Tap Shortcut switches apps. iOS asks for motion access the first time. It only reacts while nothing is touching the screen, and the cover drops by itself after a couple of seconds.</div>
-      <div class="row"><button class="${TRICK.tapCover ? '' : 'primary'}" data-xk="tapCover" data-xv="">Off</button><button class="${TRICK.tapCover ? 'primary' : ''}" data-xk="tapCover" data-xv="1">On</button></div>
-      <div class="sub" style="color:#b0b4a8;margin-top:10px">Sensitivity</div>
-      <div class="row"><button class="${(TRICK.tapSens || 'm') === 'l' ? 'primary' : ''}" data-xk="tapSens" data-xv="l">Low</button><button class="${(TRICK.tapSens || 'm') === 'm' ? 'primary' : ''}" data-xk="tapSens" data-xv="m">Medium</button><button class="${(TRICK.tapSens || 'm') === 'h' ? 'primary' : ''}" data-xk="tapSens" data-xv="h">High</button></div>
-      <div class="sub" id="tapDbg" style="color:#b0b4a8;margin-top:8px"></div>
-      <div class="sub" style="color:#b0b4a8;margin-top:12px">Timing log. Each double tap that leads to leaving the app is timed from the second tap to the app being hidden.</div>
-      <div class="sub" id="tapLog" style="color:#b0b4a8;margin-top:6px;white-space:pre-wrap"></div>
-      <div class="row" style="margin-top:6px"><button id="tapCopy" style="flex:1">Copy results</button><button id="tapClear" style="flex:1">Clear results</button></div>
       </details><details class="sec" data-sec="shots"${M_OPEN.shots ? ' open' : ''}><summary>Setup</summary>
       <button class="wide" id="mList">Edit screenshots${dirty ? ' (changes waiting)' : ''}</button>
       <button class="wide" id="mRedo">Retake screenshots</button>
