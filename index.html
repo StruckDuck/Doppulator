@@ -2969,15 +2969,7 @@ function isJ(pts) {
   if (sx - Math.min(...xs) > 1.1 * H) return false;                            // but not a long sideways swipe
   return true;
 }
-(function () {
-  const m = document.getElementById('menu'); let pts = null, t0 = 0;
-  const start = (x, y) => { pts = [[x, y]]; t0 = Date.now(); }, move = (x, y) => { if (pts) pts.push([x, y]); };
-  const end = () => { const p = pts; pts = null; if (p && Date.now() - t0 < 3000 && m.classList.contains('on') && isJ(p)) { renderMenu('lucky'); m.scrollTop = 0; } };
-  m.addEventListener('touchstart', e => { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY); else pts = null; }, { passive: true });
-  m.addEventListener('touchmove', e => { if (e.touches.length === 1) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-  m.addEventListener('touchend', end, { passive: true }); m.addEventListener('touchcancel', () => { pts = null; }, { passive: true });
-  m.addEventListener('mousedown', e => start(e.clientX, e.clientY)); m.addEventListener('mousemove', e => { if (e.buttons) move(e.clientX, e.clientY); }); m.addEventListener('mouseup', end);
-})();
+/* the J gesture that opened the hidden page is switched off; the page and isJ are kept */
 /* ---- Settings mode: How this works ---- */
 function buffGuide() {
   const P = t => `<p style="margin:8px 0">${t}</p>`;
