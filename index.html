@@ -3218,7 +3218,14 @@ function desktopIntro() {
   try { hasLandscape = !!(await kvGet('landscape')); } catch (e) {}
   let seen = false; try { seen = !!localStorage.getItem('calcguide'); } catch (e) {}
   if (!isStandalone() && !guideSeen()) show('s-welcome');
-  if (isStandalone()) { const c = $('#stp1'); if (c) { c.classList.add('done'); c.querySelector('b').textContent = 'Icon, done'; c.querySelector('.d').textContent = 'You are running from the Home Screen.'; } }
+  if (isStandalone()) { const c = $('#stp1'); if (c) { c.classList.add('done'); c.querySelector('b').textContent = 'Icon, done'; c.querySelector('.d').textContent = 'You are running from the Home Screen.'; const bx = document.createElement('button'); bx.id = 'chgIcon'; bx.textContent = 'Change app icon'; bx.style.cssText = 'margin-top:10px'; bx.onclick = () => showIconChoice(); c.querySelector('.d').parentNode.appendChild(bx); } }
+  try { /* TEMP diagnostic, remove after the Home Screen check is settled */
+    const mm = q => { try { return matchMedia('(display-mode: ' + q + ')').matches; } catch (e) { return 'err'; } };
+    const d = document.createElement('div'); d.id = 'tmpDiag';
+    d.style.cssText = 'margin:18px 0 8px;padding:10px 12px;border:1px dashed #a3f55c;border-radius:10px;font:12px/1.5 ui-monospace,Menlo,monospace;color:#c9ccc2;word-break:break-word';
+    d.textContent = 'TEMP CHECK. navigator.standalone=' + navigator.standalone + ' | standalone=' + mm('standalone') + ' | minimal-ui=' + mm('minimal-ui') + ' | fullscreen=' + mm('fullscreen') + ' | browser=' + mm('browser') + ' | inner=' + innerWidth + 'x' + innerHeight + ' | outer=' + outerWidth + 'x' + outerHeight + ' | screen=' + screen.width + 'x' + screen.height + ' | hasRef=' + !!document.referrer + ' | hist=' + history.length + ' | isStandalone()=' + isStandalone();
+    const si = document.getElementById('s-intro'); if (si) si.appendChild(d);
+  } catch (e) {}
   const had = await loadSaved();
   if (had) { const up = recompose(calcHtml); if (up !== calcHtml) { calcHtml = up; try { await kvSet('html', up); } catch (e) {} } showCalc(calcHtml); } else $('main').classList.remove('boot');
 })();
