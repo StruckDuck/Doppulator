@@ -485,7 +485,7 @@ const pageUrl = () => location.href.split('#')[0].split('?')[0];
    The tag comes from the personal link (?t=...). It is saved here and never shown on screen. The address bar is left alone,
    because iOS copies the address as it is when someone taps Add to Home Screen. Nothing is sent from the app; the button only opens a page. */
 const FEEDBACK_BASE = 'https://struckduck-site.pages.dev/doppulator/feedback';
-const APP_VER = '2026.12.03c';
+const APP_VER = '2026.12.03d';
 function fbTag() {
   try {
     const q = new URLSearchParams(location.search).get('t');
@@ -3139,7 +3139,7 @@ function renderMenu(view, arg) {
       </details><details class="sec" data-sec="danger"${M_OPEN.danger ? ' open' : ''}><summary>Danger</summary>
       <button class="wide" id="mReset">Start over and erase everything</button>
       </details>
-      ${fbTag() ? '<div class="msec" style="margin-top:22px">Beta feedback</div><button class="wide" id="mFeedback">Send feedback</button>' : ''}
+      ${fbTag() ? '<div class="msec" style="margin-top:22px">Beta feedback</div><button class="wide" id="mFeedback">Feedback center</button>' : ''}
       <div style="margin:18px 0 28px;font-size:12px;color:#6f736a;text-align:center">Version ${APP_VER}</div>
       `;
     m.querySelectorAll('details.sec').forEach(d => d.addEventListener('toggle', () => { M_OPEN[d.dataset.sec] = d.open; }));
