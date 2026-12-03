@@ -228,6 +228,7 @@
       <h1 style="font-size:30px;line-height:36px;letter-spacing:-.4px">Your clone is ready</h1>
       <p class="sub" style="margin:10px 0 24px;font-size:15px;line-height:22px">It looks and works like your real Calculator. Here is how to open the secret menu.</p>
       <div class="words"><div class="stp"><div class="n">1</div><div><b>Open the calculator</b><span class="d">Tap the button below.</span></div></div><div class="stp"><div class="n">2</div><div><b>Swipe down with two fingers</b><span class="d">Put two fingers on the calculator and swipe down. The secret menu opens.</span></div></div><div class="stp"><div class="n">3</div><div><b>Tap Back to calculator</b><span class="d">The button at the top of the menu takes you back.</span></div></div></div>
+      <p class="sub" style="margin:4px 0 0;font-size:15px;line-height:22px">Keep your screenshots in Photos. If the app ever loses your clone, upload them again to rebuild it.</p>
       <div style="flex:1"></div>
       <button class="primary big" id="readyGo" style="width:100%;height:56px;border-radius:16px;font-size:18px">Open the calculator</button>
     </div>
@@ -485,7 +486,7 @@ const pageUrl = () => location.href.split('#')[0].split('?')[0];
    The tag comes from the personal link (?t=...). It is saved here and never shown on screen. The address bar is left alone,
    because iOS copies the address as it is when someone taps Add to Home Screen. Nothing is sent from the app; the button only opens a page. */
 const FEEDBACK_BASE = 'https://struckduck-site.pages.dev/doppulator/feedback';
-const APP_VER = '2026.12.03d';
+const APP_VER = '2026.12.03f';
 function fbTag() {
   try {
     const q = new URLSearchParams(location.search).get('t');
@@ -521,6 +522,37 @@ function fbWire(rerender) {
   const go = document.getElementById('fbGo'), no = document.getElementById('fbNot');
   if (go) go.onclick = () => { const st = fbState(); st.taps++; st.nots = 0; st.quiet = Date.now() + 14 * 86400000; if (st.taps >= 2) st.done = true; fbSave(st); FB_SHOW = false; fbOpen(); rerender(); };
   if (no) no.onclick = () => { const st = fbState(); st.nots++; if (st.nots >= 10) st.done = true; fbSave(st); FB_SHOW = false; rerender(); };
+}
+/* ---- update check: fetches only version.json from the app's own GitHub page, sends no tag, runs only when the secret menu opens ---- */
+let UPD = null, UPD_AT = 0;
+const NOTE_KEY = 'dopnote';
+function updNewer() { return !!(UPD && UPD.latest && UPD.latest > APP_VER); }
+function updNote() { if (!UPD || !UPD.note) return ''; let seen = ''; try { seen = localStorage.getItem(NOTE_KEY) || ''; } catch (e) {} return seen === UPD.note ? '' : UPD.note; }
+function updBannerHtml() {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let h = '';
+  if (updNewer()) h += `<div class="stp" style="margin:6px 0 14px"><div style="min-width:0;flex:1"><b>A new version is out</b><span class="d">To update, open your personal link in Safari, add it to your Home Screen again, then delete the old icon.${UPD.reclone ? ' You will need to clone again after updating, so keep your screenshots handy.' : ' Keep your screenshots handy in case you need to clone again.'}</span><div class="row" style="margin-top:10px"><button id="updCopy" style="flex:1">Copy my link</button></div></div></div>`;
+  const n = updNote();
+  if (n) h += `<div class="stp" style="margin:6px 0 14px"><div style="min-width:0;flex:1"><b>News</b><span class="d">${esc(n)}</span><div class="row" style="margin-top:10px"><button id="updNoteOk" style="flex:1">Got it</button></div></div></div>`;
+  return h;
+}
+function updWire() {
+  const c = document.getElementById('updCopy'), k = document.getElementById('updNoteOk');
+  if (c) c.onclick = async () => { const ok = await copyText(personalLink()); c.textContent = ok ? 'Copied' : 'Could not copy'; setTimeout(() => { c.textContent = 'Copy my link'; }, 1800); };
+  if (k) k.onclick = () => { try { localStorage.setItem(NOTE_KEY, UPD.note); } catch (e) {} updFill(); };
+}
+function updFill() { const s = document.getElementById('updSlot'); if (s) { s.innerHTML = updBannerHtml(); updWire(); } }
+async function updCheck() {
+  const now = Date.now(); if (now - UPD_AT < 600000) return; UPD_AT = now;
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 5000);
+    const r = await fetch(new URL('version.json', pageUrl()).href + '?_=' + now, { cache: 'no-store', signal: ctl.signal });
+    clearTimeout(tm); if (!r.ok) return;
+    const j = await r.json(); if (!j || typeof j !== 'object') return;
+    const lt = String(j.latest || '');
+    UPD = { latest: /^[0-9.]{4,12}[a-z]?$/.test(lt) ? lt : '', reclone: j.reclone === true, note: typeof j.note === 'string' ? j.note.trim().slice(0, 300) : '' };
+    updFill();
+  } catch (e) {}
 }
 /* ---- step 1 ---- */
 const expected = () => W.list.filter(i => !W.skipped[i]);
@@ -3039,7 +3071,7 @@ function buffGuide() {
     ${S(4, 'Press it and tap', D('Press the add or subtract key with the dot. Then every tap in the number area fills in the next digit, in order, whichever key you tap. Extra taps do nothing. Equals ends it.'))}
     ${S(5, 'Already matches?', D('If the total already matches before the override starts, you see dots on all four sides of the equals key instead. This should be very rare.') + I('eq', '70%'))}
     ${S(6, 'Switch it off', D('Tap the display with two fingers again to switch it off.'))}
-    <details class="exp" style="margin-top:12px"><summary>More details</summary><p style="margin:8px 0;color:#c9ccc2">If you have set more than one number in the settings, the app cycles through the list one at a time. Once one of the preset totals has been shown you can press the C/AC key as usual and follow the procedure like normal. The next total that shows will be the next one in the list.</p></details>
+    <details class="exp" style="margin-top:12px"><summary>More details</summary><p style="margin:8px 0;color:#c9ccc2">If you have set more than one number in the settings, the app cycles through the list one at a time. Once one of the preset totals has been shown you can press the C/AC key as usual and follow the procedure like normal. The next total that shows will be the next one in the list.</p><p style="margin:8px 0;color:#c9ccc2">Keep your screenshots in Photos. If the app ever loses your clone, open it, tap I already have my screenshots, skip to upload, and pick them again to rebuild it.</p></details>
   </details>`;
 }
 
@@ -3049,7 +3081,7 @@ const turl = i => thumbURL[i] || (thumbURL[i] = URL.createObjectURL(files[i]));
 function hideMenu() { $('#menu').classList.remove('on'); }
 const M_OPEN = { trick: true, presets: false, dots: false, shots: false, home: false, danger: false };
 let MENU_VIEW = 'home';
-function openMenu() { PRESET_MSG = ''; PRESET_REN = null; fbTick(); renderMenu('home'); $('#menu').classList.add('on'); $('#menu').scrollTop = 0; }
+function openMenu() { PRESET_MSG = ''; PRESET_REN = null; fbTick(); renderMenu('home'); $('#menu').classList.add('on'); $('#menu').scrollTop = 0; updCheck(); }
 function stepSummary(st) {
   if (st.xShow === 'time') return 'Time, ' + (+st.xClock === 24 ? '24' : '12') + '-hour' + (+st.xDelay ? ', ' + (+st.xDelay) + ' min ahead' : '');
   return 'Date, ' + (st.xFmt === 'uk' ? 'Day, Month, Year' : 'Month, Day, Year') + ', ' + (+st.xYear === 2 ? '2' : '4') + '-digit year';
@@ -3104,6 +3136,7 @@ function renderMenu(view, arg) {
   const m = $('#menuBody'); const done = (id, fn) => { const e = document.getElementById(id); if (e) e.onclick = fn; };
   if (view === 'home') {
     m.innerHTML = `<div class="mtop"><h1>Menu</h1><button id="mClose">Back to calculator</button></div>
+      <div id="updSlot">${updBannerHtml()}</div>
       ${fbBannerHtml()}
       <details class="sec" data-sec="trick"${M_OPEN.trick ? ' open' : ''}><summary>Trick settings</summary>
       <div class="sub" style="color:#b0b4a8;margin-top:8px">When the trick is armed, the clock hands on the history button (top left) tilt left. Arm it by tapping the display with two fingers, or by tapping the display and C/AC at the same time. The calculator always opens unarmed.</div>
@@ -3170,7 +3203,7 @@ function renderMenu(view, arg) {
     done('xtReset', () => { TRICK.xIdx = 0; saveTrick(); renderMenu('home'); });
     done('mIcon', () => { const h = $('#iconHelp'); h.style.display = h.style.display === 'none' ? '' : 'none'; });
     done('mIconCopy', async () => { const t = fbTag(), b = $('#mIconCopy'); const ok = await copyText(pageUrl() + (t ? '?t=' + t : '')); b.textContent = ok ? 'Copied' : 'Could not copy'; setTimeout(() => { b.textContent = 'Copy my link'; }, 1800); });
-    done('mFeedback', fbOpen); fbWire(() => renderMenu('home'));
+    done('mFeedback', fbOpen); fbWire(() => renderMenu('home')); updWire();
     done('mClose', hideMenu); done('mList', () => renderMenu('list')); wireDotPicker(done); wirePresets(done);
     done('mRedo', () => { hideMenu(); leaveCalc(); W.skipped = {}; W.retake = false; W.marks = {}; W.uploaded = []; $('main').classList.remove('boot'); W.list = shotList(); goCap(0); });
 
