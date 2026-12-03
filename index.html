@@ -128,15 +128,25 @@
   </div>
 
   <div class="screen on" id="s-intro">
-    <h1 id="introH" style="font-size:30px;line-height:36px;letter-spacing:-.4px">Setup takes four steps</h1>
+    <h1 id="introH" style="font-size:30px;line-height:36px;letter-spacing:-.4px">Setup takes five steps</h1>
     <p class="sub" id="introSub" style="margin-top:6px">Everything runs on your phone. Your screenshots never leave your device.</p>
-    <div class="words"><div class="stp" id="stp1"><div class="n">1</div><div><b>Icon</b><span class="d">Choose how the app looks on your Home Screen and add it there. You finish setup from that new icon.</span></div></div><div class="stp"><div class="n">2</div><div><b>Screenshots</b><span class="d">You get one task at a time. Do each task in your Calculator, take a screenshot, and come back.</span></div></div><div class="stp"><div class="n">3</div><div><b>Upload</b><span class="d">Pick all your screenshots at once.</span></div></div><div class="stp"><div class="n">4</div><div><b>Check</b><span class="d">Each one is shown so you can confirm it with ✓ or ✗.</span></div></div></div>
-    <div class="words" style="color:#b0b4a8;font-size:15px">Start the iPhone Calculator in portrait orientation. Keep this page open while you work. It saves your place.</div>
+    <div class="words"><div class="stp" id="stp1"><div class="n">1</div><div><b>Icon</b><span class="d">Choose how the app looks on your Home Screen.</span></div></div><div class="stp" id="stp2"><div class="n">2</div><div><b>Home Screen</b><span class="d">Add the app to your Home Screen. You finish setup from that new icon.</span></div></div><div class="stp"><div class="n">3</div><div><b>Screenshots</b><span class="d">You get one task at a time. Do each task in your Calculator, take a screenshot, and come back.</span></div></div><div class="stp"><div class="n">4</div><div><b>Upload</b><span class="d">Pick all your screenshots at once.</span></div></div><div class="stp"><div class="n">5</div><div><b>Check</b><span class="d">Each one is shown so you can confirm it with ✓ or ✗.</span></div></div></div>
+    <div class="words" id="introPortrait" style="color:#b0b4a8;font-size:15px">Start the iPhone Calculator in portrait orientation. Keep this page open while you work. It saves your place.</div>
     <div class="words" id="introTip" style="font-size:15px;background:#2b2f29;border:1px solid #3a3e38;border-radius:10px;padding:10px 12px"><b>Tip:</b> open this link on a computer to avoid having to switch between apps, then come back here to upload.</div>
     <div class="words" id="introCount" style="font-size:15px">You will take 35 screenshots.</div>
     <div class="row"><button class="primary big" id="startBtn">Start</button><button class="big" id="resumeBtn" style="display:none"></button></div>
-    <div class="row"><button id="skipWalk" style="font-size:14px">I already have my screenshots, skip to upload</button></div>
-    <div class="row" id="guideRow"><a href="#" id="guideLink" style="color:#b0b4a8;font-size:14px">How to add this to your Home Screen</a></div>
+    <div class="words" id="introNote" style="display:none;font-size:15px;background:#2b2f29;border:1px solid #3a3e38;border-radius:10px;padding:10px 12px">Steps 3, 4 and 5 are done from the Home Screen app. Start with steps 1 and 2 here.</div>
+    <div class="row" id="skipRow"><button id="skipWalk" style="font-size:14px">I already have my screenshots, skip to upload</button></div>
+  </div>
+
+  <div class="screen" id="s-home">
+    <div class="kick">Step 2 of 5</div>
+    <h1 style="font-size:30px;line-height:36px;letter-spacing:-.4px">Add it to your Home Screen</h1>
+    <p class="sub" style="margin-top:6px;line-height:1.45;color:#f4f6f0">Doppulator only works properly when it runs from the Home Screen. Add it now, then close this tab and open the new icon. You finish setup from there.</p>
+    <ol class="guidesteps" id="homeSteps"></ol>
+    <div class="words" style="font-size:15px;background:#2b2f29;border:1px solid #3a3e38;border-radius:10px;padding:10px 12px">Do this in Safari. The built-in browser inside other apps can't add it. If you are in one, copy your link, paste it into Safari, and add it from there.</div>
+    <div class="row"><button class="big" id="homeCopy">Copy my link</button></div>
+    <div class="row"><a href="#" id="homeIcon" style="color:#b0b4a8;font-size:14px">Change the icon</a></div>
   </div>
 
   <div class="screen" id="s-desk">
@@ -170,7 +180,7 @@
   </div>
 
   <div class="screen" id="s-up">
-    <div class="kick">Step 2 of 3</div>
+    <div class="kick">Step 4 of 5</div>
     <div class="stepTitle">Upload your screenshots</div>
     <div class="words" id="upWords"></div>
     <details class="chk"><summary>What should the screenshots be?</summary><ol id="upList"></ol></details>
@@ -261,14 +271,6 @@
   <div id="dgTiles" style="display:flex;gap:10px;margin:14px 0 6px"></div>
   <button class="primary" id="dgUse">Use this icon</button>
   <button id="dgBack">Back</button>
-</div></div>
-<div class="modal hi" id="guideModal"><div>
-  <div style="font-weight:700;font-size:18px">Add this to your Home Screen first</div>
-  <p class="sub" style="margin:8px 0;color:#f4f6f0">The app only works properly when it's running from the Home Screen.</p>
-  <ol id="guideSteps"></ol>
-  <div class="sub" style="color:#c9ccc2">Then close this tab and open the new icon on your Home Screen. Do the setup from there.</div>
-  <button class="primary" id="guideOk" style="margin-top:14px">Got it</button>
-  <div style="margin-top:10px"><a href="#" id="guideIcon" style="color:#b0b4a8;font-size:14px">Change the icon</a></div>
 </div></div>
 <div class="modal hi" id="iconModal"><div>
   <div style="font-weight:700;font-size:17px">Mark the Calculator icon</div>
@@ -483,7 +485,7 @@ const pageUrl = () => location.href.split('#')[0].split('?')[0];
    The tag comes from the personal link (?t=...). It is saved here and never shown on screen. The address bar is left alone,
    because iOS copies the address as it is when someone taps Add to Home Screen. Nothing is sent from the app; the button only opens a page. */
 const FEEDBACK_BASE = 'https://struckduck-site.pages.dev/doppulator/feedback';
-const APP_VER = '2026.12.03a';
+const APP_VER = '2026.12.03c';
 function fbTag() {
   try {
     const q = new URLSearchParams(location.search).get('t');
@@ -525,7 +527,7 @@ const expected = () => W.list.filter(i => !W.skipped[i]);
 function capRender() {
   const i = W.list[W.step], s = SLOTS[i];
   $('#capBack').style.display = ''; $('#capNext').style.display = '';
-  $('#capKick').textContent = IS_DESKTOP ? `Screenshot ${W.step + 1} of ${W.list.length}` : `${W.retake ? 'Retake ' : 'Step 1 of 3, '}screenshot ${W.step + 1} of ${W.list.length}`;
+  $('#capKick').textContent = IS_DESKTOP ? `Screenshot ${W.step + 1} of ${W.list.length}` : `${W.retake ? 'Retake ' : 'Step 3 of 5, '}screenshot ${W.step + 1} of ${W.list.length}`;
   $('#capProg').style.width = (W.step / W.list.length * 100) + '%';
   $('#capTitle').textContent = s.title.replace(/^Type /, 'Type ');
   $('#capWords').textContent = wordsFor(s);
@@ -540,7 +542,7 @@ const esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/"/g,
 function goCap(step) { W.phase = 'cap'; W.step = step; show('s-cap'); capRender(); }
 function guideSeen() { try { return !!localStorage.getItem('calcguide') || /[?&]noguide=1/.test(location.search); } catch (e) { return false; } }
 $('#welcomeGo').onclick = () => show('s-intro');
-$('#startBtn').onclick = () => { if (!IS_DESKTOP && !isStandalone() && !guideSeen()) { showIconChoice(); return; } W.list = shotList(); W.skipped = {}; W.retake = false; W.marks = {}; W.uploaded = []; goCap(0); };
+$('#startBtn').onclick = async () => { if (!IS_DESKTOP && !inHome()) { let has = false; try { has = !!(await kvGet('icon')); } catch (e) {} if (has) showHome(); else showIconChoice(); return; } W.list = shotList(); W.skipped = {}; W.retake = false; W.marks = {}; W.uploaded = []; goCap(0); };
 
 /* ---- step 1, first screenshot: how many digits fit before the text shrinks ---- */
 const inPlan = () => true;
@@ -548,7 +550,7 @@ $('#capBack').onclick = () => { if (W.step > 0) goCap(W.step - 1); else if (IS_D
 const isRot = st => SLOTS[W.list[st]] && SLOTS[W.list[st]].id === 'lrest';
 function showRot(st) {
   clearTimeout(demoT); W.step = st; W.phase = 'cap'; mountRot(); show('s-rot');
-  $('#rotKick').textContent = IS_DESKTOP ? `Before screenshot ${st + 1} of ${W.list.length}` : `${W.retake ? 'Retake ' : 'Step 1 of 3, '}before screenshot ${st + 1} of ${W.list.length}`;
+  $('#rotKick').textContent = IS_DESKTOP ? `Before screenshot ${st + 1} of ${W.list.length}` : `${W.retake ? 'Retake ' : 'Step 3 of 5, '}before screenshot ${st + 1} of ${W.list.length}`;
   $('#rotProg').style.width = (st / W.list.length * 100) + '%'; save();
 }
 $('#rotNext').onclick = () => goCap(W.step);
@@ -564,7 +566,7 @@ function goDesk() {
 $('#deskCopy').onclick = async () => { try { await navigator.clipboard.writeText(pageUrl()); $('#deskCopy').textContent = 'Copied'; } catch (e) { $('#deskCopy').textContent = 'Select the link above and copy it'; } setTimeout(() => { $('#deskCopy').textContent = 'Copy link'; }, 2000); };
 $('#deskBack').onclick = () => goCap(W.list.length - 1);
 $('#deskAgain').onclick = () => goCap(0);
-$('#skipWalk').onclick = () => { W.list = shotList(); W.skipped = {}; W.retake = false; W.marks = {}; W.uploaded = []; goUp(); };
+$('#skipWalk').onclick = () => { if (!IS_DESKTOP && !inHome()) return; W.list = shotList(); W.skipped = {}; W.retake = false; W.marks = {}; W.uploaded = []; goUp(); };
 
 /* ---- step 2 ---- */
 function goUp() {
@@ -615,7 +617,7 @@ function goVer(k) {
   W.phase = 'ver'; show('s-ver'); const vl = verList();
   if (k >= vl.length) return goSum();
   W.vi = k; const i = vl[k], s = SLOTS[i];
-  $('#verKick').textContent = `Step 3 of 3, check ${k + 1} of ${vl.length}`; $('#verProg').style.width = (k / vl.length * 100) + '%';
+  $('#verKick').textContent = `Step 5 of 5, check ${k + 1} of ${vl.length}`; $('#verProg').style.width = (k / vl.length * 100) + '%';
   $('#verTitle').textContent = s.title; $('#verAll').textContent = `✓ Approve all remaining (${vl.length - k})`;
   const sh = shouldFor(s);
   $('#verShould').innerHTML = sh ? esc(sh) : `It should show: <b style="color:#fff;font-size:22px">${esc(s.text)}</b>` + (s.small ? `<br><span style="color:#c9ccc2;font-size:15px">with a small grey line above: ${esc(s.small)}</span>` : '');
@@ -665,7 +667,7 @@ $('#build').addEventListener('click', () => { hideMenu(); $('#resBack').style.di
 /* ---- start ---- */
 (function init() {
   const d = load(); const rb = $('#resumeBtn');
-  if (d && d.phase === 'cap' && d.list && d.list.length) { rb.style.display = 'inline-block'; rb.textContent = `Resume at screenshot ${d.step + 1}`; rb.onclick = () => { W.list = d.list; W.skipped = d.skipped || {}; W.retake = !!d.retake; goCap(Math.min(d.step, W.list.length - 1)); }; }
+  if (d && d.phase === 'cap' && d.list && d.list.length) { rb.style.display = 'inline-block'; rb.textContent = `Resume at screenshot ${d.step + 1}`; rb.onclick = () => { if (!IS_DESKTOP && !inHome()) return; W.list = d.list; W.skipped = d.skipped || {}; W.retake = !!d.retake; goCap(Math.min(d.step, W.list.length - 1)); }; }
 })();
 let logBuf = [];
 function log(m) { logBuf.push(m); $('#log').textContent = logBuf.join('\n'); $('#log').scrollTop = 1e9; }
@@ -2771,7 +2773,7 @@ function openIcon(file) {
   $('#icCancel').onclick = () => $('#iconModal').classList.remove('on');
   $('#icUse').onclick = async () => {
     const u = icOut(180).toDataURL('image/png'); setIcon(u); setAppName('Calculator'); try { await kvSet('icon', u); await kvSet('iconkind', 'clone'); await kvSet('appname', 'Calculator'); } catch (e) {}
-    $('#iconModal').classList.remove('on'); $('#iconState').textContent = 'Icon saved ✓'; $('#iconStart').classList.remove('on'); showGuide();
+    $('#iconModal').classList.remove('on'); $('#iconState').textContent = 'Icon saved ✓'; $('#iconStart').classList.remove('on'); showHome();
   };
   $('#iconFile').onchange = e => { openIcon(e.target.files[0]); e.target.value = ''; };
 })();
@@ -2789,18 +2791,18 @@ function guideSteps() {
   if (k === 'android') return ['Tap the browser menu (three dots).', 'Tap <b>Add to Home screen</b> or <b>Install app</b>.', 'Confirm with <b>Add</b> or <b>Install</b>.'];
   return ['Open your browser menu.', 'Choose <b>Add to Home Screen</b> (or <b>Install</b>).', 'Confirm.'];
 }
-function showGuide() { $('#guideSteps').innerHTML = guideSteps().map(t => `<li>${t}</li>`).join(''); $('#guideIcon').parentNode.style.display = isStandalone() ? 'none' : ''; $('#guideModal').classList.add('on'); }
-function closeGuide() { $('#guideModal').classList.remove('on'); try { localStorage.setItem('calcguide', '1'); } catch (e) {} }
-$('#guideOk').onclick = closeGuide;
-$('#guideLink').onclick = e => { e.preventDefault(); showGuide(); };
+function inHome() { return isStandalone() || /[?&]bypass=1/.test(location.search); }
+function personalLink() { const t = fbTag(); return pageUrl() + (t ? '?t=' + t : ''); }
+function showHome() { $('#homeSteps').innerHTML = guideSteps().map(t => `<li>${t}</li>`).join(''); try { localStorage.setItem('calcstep2', '1'); } catch (e) {} show('s-home'); }
+$('#homeCopy').onclick = async () => { const b = $('#homeCopy'); const ok = await copyText(personalLink()); b.textContent = ok ? 'Copied' : 'Could not copy'; setTimeout(() => { b.textContent = 'Copy my link'; }, 1800); };
+$('#homeIcon').onclick = e => { e.preventDefault(); showIconChoice(); };
 function setAppName(n) { try { document.title = n; const m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (m) m.setAttribute('content', n); } catch (e) {} }
 function showIconChoice() { $('#iconChoice').classList.add('on'); }
 async function showIconStart() { let has = false, kind = null; try { has = !!(await kvGet('icon')); kind = await kvGet('iconkind'); } catch (e) {} const ok = has && kind === 'clone'; $('#iconState').textContent = ok ? 'Icon saved ✓' : ''; $('#iconGo').style.display = ok ? '' : 'none'; $('#iconStart').classList.add('on'); }
 $('#icChooseClone').onclick = () => { $('#iconChoice').classList.remove('on'); showIconStart(); };
 $('#icChooseFake').onclick = () => { $('#iconChoice').classList.remove('on'); showDisguise(); };
-$('#iconGo').onclick = () => { $('#iconStart').classList.remove('on'); showGuide(); };
+$('#iconGo').onclick = () => { $('#iconStart').classList.remove('on'); showHome(); };
 $('#iconBack').onclick = () => { $('#iconStart').classList.remove('on'); showIconChoice(); };
-$('#guideIcon').onclick = e => { e.preventDefault(); $('#guideModal').classList.remove('on'); showIconChoice(); };
 /* disguised icons: each has a name and a 180px picture */
 const DISGUISES = [
   { name: "Match'd", img: 'data:image/png;base64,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' },
@@ -2822,7 +2824,7 @@ $('#dgBack').onclick = () => { $('#iconDisguise').classList.remove('on'); showIc
 $('#dgUse').onclick = async () => {
   const d = DISGUISES[dgSel], u = disguiseIcon(d); setIcon(u); setAppName(d.name);
   try { await kvSet('icon', u); await kvSet('iconkind', 'fake'); await kvSet('appname', d.name); } catch (e) {}
-  $('#iconDisguise').classList.remove('on'); showGuide();
+  $('#iconDisguise').classList.remove('on'); showHome();
 };
 function ccLink() { return 'webapp://' + location.host + location.pathname; }
 
@@ -3121,11 +3123,24 @@ function renderMenu(view, arg) {
       </details><details class="sec" data-sec="shots"${M_OPEN.shots ? ' open' : ''}><summary>Setup</summary>
       <button class="wide" id="mList">Edit screenshots${dirty ? ' (changes waiting)' : ''}</button>
       <button class="wide" id="mRedo">Retake screenshots</button>
-      <button class="wide" id="mGuide">Setup guide</button>
-      ${fbTag() ? '<button class="wide" id="mFeedback">Send feedback</button>' : ''}
+      <button class="wide" id="mIcon">Change app icon</button>
+      <div id="iconHelp" style="display:none;margin:4px 0 10px;padding:12px;background:#111;border:1px solid #2f332d;border-radius:12px;color:#c9ccc2;font-size:14px;line-height:1.5">
+        <div>The icon is set when you add the app to your Home Screen, so changing it means adding it again from Safari.</div>
+        <ol style="margin:8px 0 8px 20px;padding:0">
+          <li>Tap Copy my link below.</li>
+          <li>Open Safari and paste the link into the address bar.</li>
+          <li>Pick a new icon in step 1.</li>
+          <li>Tap the Share button, then Add to Home Screen.</li>
+          <li>Delete the old icon.</li>
+        </ol>
+        <div style="color:#b0b4a8">The new icon may open without your clone. If it does, clone again from there.</div>
+        <button class="wide" id="mIconCopy" style="margin-top:10px">Copy my link</button>
+      </div>
       </details><details class="sec" data-sec="danger"${M_OPEN.danger ? ' open' : ''}><summary>Danger</summary>
       <button class="wide" id="mReset">Start over and erase everything</button>
       </details>
+      ${fbTag() ? '<div class="msec" style="margin-top:22px">Beta feedback</div><button class="wide" id="mFeedback">Send feedback</button>' : ''}
+      <div style="margin:18px 0 28px;font-size:12px;color:#6f736a;text-align:center">Version ${APP_VER}</div>
       `;
     m.querySelectorAll('details.sec').forEach(d => d.addEventListener('toggle', () => { M_OPEN[d.dataset.sec] = d.open; }));
     m.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { TRICK.mode = b.dataset.tm; saveTrick(); renderMenu('home'); });
@@ -3153,7 +3168,8 @@ function renderMenu(view, arg) {
     done('xaD', () => { XDLG = { i: null, d: { xShow: 'date', xFmt: 'us', xYear: 4, xClock: 12, xDelay: 0 } }; showDateDlg(); });
     m.querySelectorAll('[data-xte]').forEach(b => b.onclick = () => { ensureTargets(); const i = +b.dataset.xte, st = TRICK.xSteps[i]; if (st.t === 'n') return; XDLG = { i, d: { xShow: st.xShow || 'date', xFmt: st.xFmt || 'us', xYear: st.xYear || 4, xClock: st.xClock || 12, xDelay: st.xDelay || 0 } }; showDateDlg(); });
     done('xtReset', () => { TRICK.xIdx = 0; saveTrick(); renderMenu('home'); });
-    done('mGuide', () => showGuide());
+    done('mIcon', () => { const h = $('#iconHelp'); h.style.display = h.style.display === 'none' ? '' : 'none'; });
+    done('mIconCopy', async () => { const t = fbTag(), b = $('#mIconCopy'); const ok = await copyText(pageUrl() + (t ? '?t=' + t : '')); b.textContent = ok ? 'Copied' : 'Could not copy'; setTimeout(() => { b.textContent = 'Copy my link'; }, 1800); });
     done('mFeedback', fbOpen); fbWire(() => renderMenu('home'));
     done('mClose', hideMenu); done('mList', () => renderMenu('list')); wireDotPicker(done); wirePresets(done);
     done('mRedo', () => { hideMenu(); leaveCalc(); W.skipped = {}; W.retake = false; W.marks = {}; W.uploaded = []; $('main').classList.remove('boot'); W.list = shotList(); goCap(0); });
@@ -3210,24 +3226,25 @@ function renderMenu(view, arg) {
 function desktopIntro() {
   $('#introH').textContent = 'Doppulator';
   document.querySelector('#s-intro .words').innerHTML = 'This page shows every screenshot you will need, one at a time, so you can follow along on a computer.<br>When you reach the end, you finish the setup on your phone, where you take the screenshots and upload them.';
-  document.querySelector('#s-intro .words + .words').style.display = 'none'; $('#introTip').style.display = 'none'; $('#skipWalk').parentNode.style.display = 'none'; $('#guideRow').style.display = 'none'; $('#resumeBtn').style.display = 'none'; $('#startBtn').textContent = 'Show me the steps';
+  document.querySelector('#s-intro .words + .words').style.display = 'none'; $('#introTip').style.display = 'none'; $('#skipRow').style.display = 'none'; $('#resumeBtn').style.display = 'none'; $('#startBtn').textContent = 'Show me the steps';
 }
 (async function boot() {
   if (IS_DESKTOP) { desktopIntro(); $('main').classList.remove('boot'); return; }
   try { const ic = await kvGet('icon'); if (ic) setIcon(ic); const nm = await kvGet('appname'); if (nm) setAppName(nm); } catch (e) {}
   try { hasLandscape = !!(await kvGet('landscape')); } catch (e) {}
   let seen = false; try { seen = !!localStorage.getItem('calcguide'); } catch (e) {}
-  if (!isStandalone() && !guideSeen()) show('s-welcome');
-  if (isStandalone()) { const c = $('#stp1'); if (c) { c.classList.add('done'); c.querySelector('b').textContent = 'Icon, done'; c.querySelector('.d').textContent = 'You are running from the Home Screen.'; const bx = document.createElement('button'); bx.id = 'chgIcon'; bx.textContent = 'Change app icon'; bx.style.cssText = 'margin-top:10px'; bx.onclick = () => showIconChoice(); c.querySelector('.d').parentNode.appendChild(bx); } }
-  try { /* TEMP diagnostic, remove after the Home Screen check is settled */
-    const mm = q => { try { return matchMedia('(display-mode: ' + q + ')').matches; } catch (e) { return 'err'; } };
-    const d = document.createElement('div'); d.id = 'tmpDiag';
-    d.style.cssText = 'margin:18px 0 8px;padding:10px 12px;border:1px dashed #a3f55c;border-radius:10px;font:12px/1.5 ui-monospace,Menlo,monospace;color:#c9ccc2;word-break:break-word';
-    d.textContent = 'TEMP CHECK. navigator.standalone=' + navigator.standalone + ' | standalone=' + mm('standalone') + ' | minimal-ui=' + mm('minimal-ui') + ' | fullscreen=' + mm('fullscreen') + ' | browser=' + mm('browser') + ' | inner=' + innerWidth + 'x' + innerHeight + ' | outer=' + outerWidth + 'x' + outerHeight + ' | screen=' + screen.width + 'x' + screen.height + ' | hasRef=' + !!document.referrer + ' | hist=' + history.length + ' | isStandalone()=' + isStandalone();
-    const si = document.getElementById('s-intro'); if (si) si.appendChild(d);
-  } catch (e) {}
+  const home = inHome();
+  let hasIcon = false; try { hasIcon = !!(await kvGet('icon')); } catch (e) {}
+  if (home) {
+    ['stp1', 'stp2'].forEach(id => { const c = $('#' + id); if (c) { c.classList.add('done'); const b = c.querySelector('b'); b.textContent = b.textContent + ', done'; } });
+    $('#stp1').querySelector('.d').textContent = 'You are running from the Home Screen.'; $('#stp2').querySelector('.d').textContent = 'Added.';
+  } else {
+    ['introPortrait', 'introTip', 'introCount'].forEach(id => { $('#' + id).style.display = 'none'; });
+    $('#skipRow').style.display = 'none'; $('#resumeBtn').style.display = 'none'; $('#introNote').style.display = '';
+    $('#startBtn').textContent = hasIcon ? 'Add to Home Screen' : 'Choose your icon';
+  }
   const had = await loadSaved();
-  if (had) { const up = recompose(calcHtml); if (up !== calcHtml) { calcHtml = up; try { await kvSet('html', up); } catch (e) {} } showCalc(calcHtml); } else $('main').classList.remove('boot');
+  if (had) { const up = recompose(calcHtml); if (up !== calcHtml) { calcHtml = up; try { await kvSet('html', up); } catch (e) {} } showCalc(calcHtml); } else { $('main').classList.remove('boot'); if (!home && !guideSeen()) { let s2 = false; try { s2 = !!localStorage.getItem('calcstep2'); } catch (e) {} if (s2 && hasIcon) showHome(); else show('s-welcome'); } }
 })();
 renderSlots();
 $('#introCount').textContent = 'You will take ' + shotList().length + ' screenshots.';
