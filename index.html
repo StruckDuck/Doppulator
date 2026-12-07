@@ -487,7 +487,7 @@ const pageUrl = () => location.href.split('#')[0].split('?')[0];
    The tag comes from the personal link (?t=...). It is saved here and never shown on screen. The address bar is left alone,
    because iOS copies the address as it is when someone taps Add to Home Screen. Nothing is sent from the app; the button only opens a page. */
 const FEEDBACK_BASE = 'https://struckduck-site.pages.dev/doppulator/feedback';
-const APP_VER = '2026.12.06e';
+const APP_VER = '2026.12.06f';
 function fbTag() {
   try {
     const q = new URLSearchParams(location.search).get('t');
@@ -497,9 +497,9 @@ function fbTag() {
   } catch (e) { return ''; }
 }
 fbTag();
-function fbOpen() {
+function fbOpen(kind) {
   const t = fbTag(); if (!t) return;
-  const u = FEEDBACK_BASE + '?t=' + encodeURIComponent(t) + '&v=' + encodeURIComponent(APP_VER);
+  const u = FEEDBACK_BASE + '?t=' + encodeURIComponent(t) + '&v=' + encodeURIComponent(APP_VER) + (kind ? '&kind=' + encodeURIComponent(kind) : '');
   try { window.open(u, '_blank', 'noopener'); } catch (e) {}
 }
 /* reminder banner at the top of the menu: shown on some menu opens, less often the longer the app has been installed */
@@ -3184,7 +3184,7 @@ function renderMenu(view, arg) {
       </details><details class="sec" data-sec="danger"${M_OPEN.danger ? ' open' : ''}><summary>Danger</summary>
       <button class="wide" id="mReset">Start over and erase everything</button>
       </details>
-      ${fbTag() ? '<div class="msec" style="margin-top:22px">Beta feedback</div><button class="wide" id="mFeedback">Feedback center</button>' : ''}
+      ${fbTag() ? '<div class="msec" style="margin-top:22px">Beta feedback</div><button class="wide" id="mFeedback">Feedback center</button>' + ((window.__savedMeta && window.__savedMeta.log) ? '<button class="wide" id="mFbLog" style="margin-top:8px">Send clone log</button><div style="margin:6px 0 0;font-size:13px;line-height:18px;color:#8f9388">Copies your clone log, then opens the feedback page. Paste it there.</div>' : '') : ''}
       <div style="margin:18px 0 28px;font-size:12px;color:#6f736a;text-align:center">Version ${APP_VER}</div>
       `;
     m.querySelectorAll('details.sec').forEach(d => d.addEventListener('toggle', () => { M_OPEN[d.dataset.sec] = d.open; }));
@@ -3215,7 +3215,8 @@ function renderMenu(view, arg) {
     done('xtReset', () => { TRICK.xIdx = 0; saveTrick(); renderMenu('home'); });
     done('mIcon', () => { const h = $('#iconHelp'); h.style.display = h.style.display === 'none' ? '' : 'none'; });
     done('mIconCopy', async () => { const t = fbTag(), b = $('#mIconCopy'); const ok = await copyText(pageUrl() + (t ? '?t=' + t : '')); b.textContent = ok ? 'Copied' : 'Could not copy'; setTimeout(() => { b.textContent = 'Copy my link'; }, 1800); });
-    done('mFeedback', fbOpen); fbWire(() => renderMenu('home')); updWire();
+    done('mFeedback', () => fbOpen());
+    done('mFbLog', () => { const b = $('#mFbLog'); copyText('Clone log (app ' + APP_VER + ')\n' + ((window.__savedMeta && window.__savedMeta.log) || '')); fbOpen('log'); if (b) { b.textContent = 'Copied. Opening the feedback page'; setTimeout(() => { b.textContent = 'Send clone log'; }, 2500); } }); fbWire(() => renderMenu('home')); updWire();
     done('mClose', hideMenu); done('mList', () => renderMenu('list')); wireDotPicker(done); wirePresets(done);
     done('mRedo', () => { hideMenu(); leaveCalc(); W.skipped = {}; W.retake = false; W.marks = {}; W.uploaded = []; $('main').classList.remove('boot'); W.list = shotList(); goCap(0); });
 
