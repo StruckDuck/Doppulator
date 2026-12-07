@@ -94,6 +94,7 @@
   .nbpick{background:#2b2f29;border:1px solid #3a3e38;border-radius:10px;padding:10px;margin-top:8px} .nbpick .row{margin:4px 0 10px} .nbfl{display:grid;gap:5px;margin:4px 0 10px} .nbfl button{display:block;text-align:left;margin:0} .nbfl button span{display:block;color:#b0b4a8;font-size:13px;font-weight:400}
   .nbeng{margin-top:12px;color:#fff;font-weight:600;line-height:1.4} .nbres{margin-top:6px;color:#a0f661;font-weight:600}
   details.sec{border-bottom:1px solid #2f332d;padding-bottom:4px} details.sec>summary{list-style:none;color:#c9ccc2;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;padding:14px 0 8px} details.sec>summary::-webkit-details-marker{display:none}
+  details.sec[data-sec=how]>summary{color:#f4f6f0;font-size:22px;letter-spacing:-.2px;text-transform:none;font-weight:700;padding:18px 0 6px} details.sec[data-sec=how]>summary::before{font-size:15px}
   details.sec>summary::before{content:'▸';color:#a0f661;display:inline-block;width:16px} details.sec[open]>summary::before{content:'▾'}
   details.exp{margin-top:18px} details.guide{margin-left:18px;border-left:2px solid #2f332d;padding-left:12px} details.exp summary{color:#c9ccc2;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
   .warnbox{background:#2b2f29;border:1px solid #6a6f65;border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.45}
@@ -486,7 +487,7 @@ const pageUrl = () => location.href.split('#')[0].split('?')[0];
    The tag comes from the personal link (?t=...). It is saved here and never shown on screen. The address bar is left alone,
    because iOS copies the address as it is when someone taps Add to Home Screen. Nothing is sent from the app; the button only opens a page. */
 const FEEDBACK_BASE = 'https://struckduck-site.pages.dev/doppulator/feedback';
-const APP_VER = '2026.12.06b';
+const APP_VER = '2026.12.06c';
 function fbTag() {
   try {
     const q = new URLSearchParams(location.search).get('t');
@@ -3075,7 +3076,7 @@ function buffGuide() {
   const dt = (c, t) => `<div style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px;color:#c9ccc2"><span style="width:12px;height:12px;border-radius:50%;background:${c};flex:none"></span>${t}</div>`;
   const S = (n, h, body) => `<div class="stp" style="margin-top:10px"><div class="n">${n}</div><div style="min-width:0;flex:1"><b>${h}</b>${body}</div></div>`;
   const D = t => `<span class="d">${t}</span>`;
-  return `<details class="exp guide"><summary>How this works</summary>
+  return `<div class="howbody">
     ${S(1, 'Arm it', D('Do either one:') + `<div style="display:flex;gap:8px;margin-top:10px"><div style="flex:1"><img alt="" src="${GUIDE_IMG.arm1}" style="display:block;width:100%;border-radius:10px"><div style="font-size:12px;color:#b0b4a8;margin-top:4px">Tap the display with two fingers</div></div><div style="flex:1"><img alt="" src="${GUIDE_IMG.arm2}" style="display:block;width:100%;border-radius:10px"><div style="font-size:12px;color:#b0b4a8;margin-top:4px">Tap C/AC and the display together</div></div></div>`)}
     ${S(2, 'Work the problem', D('While armed, multiply and divide work like a normal calculator. The override starts the next time you press add or subtract.'))}
     ${S(3, 'Find the dots', D('The app reads everything entered and works out the one number that makes the total equal your target. Two tiny dots show you what to do.') + I('dots', '70%') + dt('#a3f55c', 'The add or subtract key to press') + dt('#4fd1c5', 'How many digits the number has, and how many times the spectator taps') + '<span class="d" style="margin-top:8px;font-size:13px">You can change how the dots look in Dot visibility.</span>')}
@@ -3083,14 +3084,14 @@ function buffGuide() {
     ${S(5, 'Already matches?', D('If the total already matches before the override starts, you see dots on all four sides of the equals key instead. This should be very rare.') + I('eq', '70%'))}
     ${S(6, 'Switch it off', D('Tap the display with two fingers again to switch it off.'))}
     <details class="exp" style="margin-top:12px"><summary>More details</summary><p style="margin:8px 0;color:#c9ccc2">If you have set more than one number in the settings, the app cycles through the list one at a time. Once one of the preset totals has been shown you can press the C/AC key as usual and follow the procedure like normal. The next total that shows will be the next one in the list.</p><p style="margin:8px 0;color:#c9ccc2">Keep your screenshots in Photos. If the app ever loses your clone, open it, tap I already have my screenshots, skip to upload, and pick them again to rebuild it.</p></details>
-  </details>`;
+  </div>`;
 }
 
 /* ---- secret menu (two-finger swipe down on the calculator) ---- */
 const thumbURL = {};
 const turl = i => thumbURL[i] || (thumbURL[i] = URL.createObjectURL(files[i]));
 function hideMenu() { $('#menu').classList.remove('on'); }
-const M_OPEN = { trick: true, presets: false, dots: false, shots: false, home: false, danger: false };
+const M_OPEN = { trick: true, how: true, presets: false, dots: false, shots: false, home: false, danger: false };
 let MENU_VIEW = 'home';
 function openMenu() { PRESET_MSG = ''; PRESET_REN = null; fbTick(); renderMenu('home'); $('#menu').classList.add('on'); $('#menu').scrollTop = 0; updCheck(); }
 function stepSummary(st) {
@@ -3161,7 +3162,7 @@ function renderMenu(view, arg) {
           ${nS > 1 ? '<div class="row" style="margin-top:4px"><button id="xtReset">Reset to first</button></div>' : ''}`;
         return out;
       })()}
-      ${buffGuide()}
+      </details><details class="sec" data-sec="how"${M_OPEN.how ? ' open' : ''}><summary>How it works</summary>${buffGuide()}
       </details><details class="sec" data-sec="presets"${M_OPEN.presets ? ' open' : ''}><summary>Presets</summary>${presetsBody()}
       </details><details class="sec" data-sec="dots"${M_OPEN.dots ? ' open' : ''}><summary>Dot visibility</summary>${dotPickerBody()}
       </details><details class="sec" data-sec="shots"${M_OPEN.shots ? ' open' : ''}><summary>Setup</summary>
