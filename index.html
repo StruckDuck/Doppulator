@@ -487,7 +487,7 @@ const pageUrl = () => location.href.split('#')[0].split('?')[0];
    The tag comes from the personal link (?t=...). It is saved here and never shown on screen. The address bar is left alone,
    because iOS copies the address as it is when someone taps Add to Home Screen. Nothing is sent from the app; the button only opens a page. */
 const FEEDBACK_BASE = 'https://struckduck-site.pages.dev/doppulator/feedback';
-const APP_VER = '2026.12.06c';
+const APP_VER = '2026.12.06e';
 function fbTag() {
   try {
     const q = new URLSearchParams(location.search).get('t');
@@ -3080,7 +3080,7 @@ function buffGuide() {
     ${S(1, 'Arm it', D('Do either one:') + `<div style="display:flex;gap:8px;margin-top:10px"><div style="flex:1"><img alt="" src="${GUIDE_IMG.arm1}" style="display:block;width:100%;border-radius:10px"><div style="font-size:12px;color:#b0b4a8;margin-top:4px">Tap the display with two fingers</div></div><div style="flex:1"><img alt="" src="${GUIDE_IMG.arm2}" style="display:block;width:100%;border-radius:10px"><div style="font-size:12px;color:#b0b4a8;margin-top:4px">Tap C/AC and the display together</div></div></div>`)}
     ${S(2, 'Work the problem', D('While armed, multiply and divide work like a normal calculator. The override starts the next time you press add or subtract.'))}
     ${S(3, 'Find the dots', D('The app reads everything entered and works out the one number that makes the total equal your target. Two tiny dots show you what to do.') + I('dots', '70%') + dt('#a3f55c', 'The add or subtract key to press') + dt('#4fd1c5', 'How many digits the number has, and how many times the spectator taps') + '<span class="d" style="margin-top:8px;font-size:13px">You can change how the dots look in Dot visibility.</span>')}
-    ${S(4, 'Hide the typing and tap', D('Press the add or subtract key with the dot. To hide the auto typing, turn the phone upside down and let the spectator tap the number pad blindly to seemingly generate a truly random number. They tap as many times as the dot indicates. Every tap fills in the next digit, in order, whichever key they hit. Extra taps do nothing. Equals ends it.'))}
+    ${S(4, 'Turn it over and tap', D('Press the add or subtract key with the dot. Turn the phone upside down and let the spectator tap the number pad blindly to seemingly generate a truly random number. They tap as many times as the dot indicates. Every tap fills in the next digit, in order, whichever key they hit. Extra taps do nothing. Equals ends it.'))}
     ${S(5, 'Already matches?', D('If the total already matches before the override starts, you see dots on all four sides of the equals key instead. This should be very rare.') + I('eq', '70%'))}
     ${S(6, 'Switch it off', D('Tap the display with two fingers again to switch it off.'))}
     <details class="exp" style="margin-top:12px"><summary>More details</summary><p style="margin:8px 0;color:#c9ccc2">If you have set more than one number in the settings, the app cycles through the list one at a time. Once one of the preset totals has been shown you can press the C/AC key as usual and follow the procedure like normal. The next total that shows will be the next one in the list.</p><p style="margin:8px 0;color:#c9ccc2">Keep your screenshots in Photos. If the app ever loses your clone, open it, tap I already have my screenshots, skip to upload, and pick them again to rebuild it.</p></details>
